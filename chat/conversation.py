@@ -3,22 +3,18 @@ from memory.history import ConversationMemory
 
 
 class ConversationManager:
-
-    def __init__(self, provider):
+    def __init__(self, provider, system_prompt):
 
         self.provider = provider
 
-        self.memory = ConversationMemory()
+        self.messages = [{"role": "system", "content": system_prompt}]
 
-    def chat(self, question):
+    def chat(self, question: str):
 
-        self.memory.add_user_message(question)
+        self.messages.append({"role": "user", "content": question})
 
-        answer = self.provider.ask(
-            self.memory.get_messages()
-        )
+        answer = self.provider.ask(self.messages)
 
-        self.memory.add_assistant_message(answer)
+        self.messages.append({"role": "assistant", "content": answer})
 
         return answer
-        

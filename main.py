@@ -1,24 +1,10 @@
-from ai.ollama_provider import OllamaProvider
-from chat.conversation import ConversationManager
-from ui.console import ConsoleUI
+from core.application import Application
 
 
-provider = OllamaProvider()
+def main() -> None:
+    app = Application()
+    app.run()
 
-conversation = ConversationManager(provider)
 
-ui = ConsoleUI()
-
-print("🤖 AI Assistant")
-
-while True:
-
-    question = ui.read()
-
-    if question.lower() in ["exit", "quit"]:
-
-        break
-
-    answer = conversation.chat(question)
-
-    ui.write(answer)
+if __name__ == "__main__":
+    main()
