@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# Ollama / data (ak by si mal cache)
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
